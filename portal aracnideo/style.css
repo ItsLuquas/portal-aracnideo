@@ -1,159 +1,265 @@
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    padding: 0;
-    margin: 0;
-    background-color: rgb(215, 236, 250);
-    background-image: url('img/fundo.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-attachment: fixed;
-    height: 100vh;
-    margin: 0;
+/* ==========================================================
+   PORTAL ARACNÍDEO - LAYOUT CLEAN, REDESIGN E CARDS OTIMIZADOS
+   ========================================================== */
+
+:root {
+    --vermelho-aranha: #e62429;
+    --vermelho-hover: #ff2a2e;
+    --azul-aranha: #0055a5;
+    --fundo-escuro: #0f1319;
+    --card-fundo: rgba(22, 27, 38, 0.92);
+    --card-borda: rgba(255, 255, 255, 0.12);
+    --texto-principal: #ffffff;
+    --texto-secundario: #a3acb9;
+    --fonte: 'Poppins', Arial, sans-serif;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* IMAGEM DE FUNDO FIXA E DESTACADA */
+body {
+    font-family: var(--fonte);
+    margin: 0;
+    padding: 0;
+    background-color: var(--fundo-escuro);
+    background-image: 
+        linear-gradient(rgba(15, 19, 25, 0.55), rgba(15, 19, 25, 0.55)), 
+        url('img/fundo.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--texto-principal);
+    min-height: 100vh;
+}
+
+/* HEADER ELEGANTE */
 header {
     text-align: center;
-    color: rgb(233, 226, 226);
-    background-color: rgb(54, 13, 13);
-    padding: 3px;
-    box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 1px 0px inset, rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
-    ;
+    background: linear-gradient(135deg, rgba(24, 5, 6, 0.95) 0%, rgba(139, 0, 0, 0.95) 100%);
+    padding: 25px 15px;
+    border-bottom: 3px solid var(--vermelho-aranha);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 
 header h1 {
-    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    text-transform: uppercase;
+    letter-spacing: 2px;
     font-weight: 700;
-    font-size: 2.5rem
 }
 
+/* MENU DE NAVEGAÇÃO FIXO COM BLUR */
 nav {
-    background-color: rgb(138, 21, 21);
+    background-color: rgba(15, 19, 25, 0.95);
     padding: 14px;
     text-align: center;
-    box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 1px 0px inset, rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 nav a {
-    margin: 35px;
-    color: white;
+    margin: 0 15px;
+    color: var(--texto-principal);
     text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+    display: inline-block;
+    padding: 5px 0;
 }
 
 nav a:hover {
-    color: rgb(192, 192, 192);
-    
+    color: var(--vermelho-aranha);
 }
 
-.introducao {
-    width: min(90%, 1200px);
+/* CONTAINER PRINCIPAL */
+main {
+    max-width: 1200px;
     margin: 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: clamp(20px, 5vw, 80px);
-
-    padding: 60px 0;
+    padding: 40px 20px;
 }
 
-/* CAIXA BRANCA */
+/* SEÇÃO INTRODUÇÃO */
+.introducao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
 .branco {
-    width: clamp(300px, 40vw, 500px);
-    min-height: 350px;
-
-    background-color: white;
-    border-radius: 20px;
-
-    padding: clamp(25px, 4vw, 50px);
-    box-sizing: border-box;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-/* TEXTO */
-.texto {
-    width: 100%;
-    max-width: 420px;
-
-    text-align: center;
-    font-size: clamp(16px, 1.2vw, 20px);
-    line-height: 1.6;
-
-    overflow-wrap: break-word;
+    flex: 1 1 600px;
+    background: var(--card-fundo);
+    border-radius: 12px;
+    padding: 35px;
+    border: 1px solid var(--card-borda);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 .texto h2 {
-    font-size: clamp(24px, 2vw, 36px);
-    margin-bottom: 20px;
+    color: var(--texto-principal);
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--vermelho-aranha);
+    padding-left: 12px;
 }
 
 .texto p {
+    color: var(--texto-secundario);
+    line-height: 1.6;
     margin: 0;
 }
 
-/* HOMEM-ARANHA */
 .foto {
-    width: clamp(200px, 25vw, 350px);
-
+    flex: 0 0 280px;
     display: flex;
     justify-content: center;
 }
 
 .foto img {
-    width: 100%;
+    max-width: 100%;
     height: auto;
-    display: block;
+    object-fit: contain;
 }
 
-
-
-
-
-
-
+/* TÍTULOS DAS SEÇÕES/FASES */
 .titulo {
     text-align: center;
-    color: rgb(230, 222, 222);
+    color: var(--texto-principal);
+    font-size: 1.8rem;
+    margin-top: 50px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    padding-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
+.titulo::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--vermelho-aranha);
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* GRID DE CARDS */
 .quadradao {
-    margin: 30px;
-    padding: 30px;
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+    align-items: stretch;
 }
 
+/* ESTILO DO CARD */
 .card {
-    background-color: rgb(226, 222, 222);
-    max-width: 300px;
-    max-height: 550px;
-    border-radius: 15px;
-    padding: 10px;
-    justify-self: center;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
+    background: var(--card-fundo);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    border: 1px solid var(--card-borda);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
 }
 
 .card:hover {
-    transform: scale(1.05);
-    box-shadow: rgba(218, 1, 1, 0.25) 0px 54px 55px, rgba(255, 0, 0, 0.12) 0px -12px 30px, rgba(255, 1, 1, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+    transform: translateY(-6px);
+    border-color: rgba(230, 36, 41, 0.6);
+    box-shadow: 0 10px 25px rgba(230, 36, 41, 0.3);
 }
 
-
+/* CORREÇÃO DAS FOTOS DOS CARDS (ELENCO/PÔSTERES) */
 .card img {
-    height: 160px;
-    width: 260px;
-    border-style: solid;
-    border-width: 4px;
-    border-radius: 5px;
-    border-color: rgb(94, 94, 94);
+    width: 100%;
+    aspect-ratio: 2 / 3;          /* Proporção vertical de pôster/retrato */
+    height: auto;                 /* Permite o ajuste dinâmico pela proporção */
+    object-fit: cover;            /* Preenche sem achatar a imagem */
+    object-position: top center;  /* Foca na cabeça/rosto dos personagens */
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #0b0e14;
+}
+
+.card h3 {
+    color: var(--texto-principal);
+    margin: 0 0 10px 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.card p {
+    color: var(--texto-secundario);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: 0 0 20px 0;
+}
+
+/* BOTÃO 'VER DETALHES' */
+.btn-detalhes {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    background-color: var(--vermelho-aranha);
+    color: var(--texto-principal);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-detalhes:hover {
+    background-color: var(--vermelho-hover);
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: rgba(10, 12, 16, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+    margin-top: 50px;
+}
+
+/* RESPONSIVIDADE PARA DISPOSITIVOS MÓVEIS */
+@media (max-width: 768px) {
+    .introducao {
+        flex-direction: column;
+    }
+    
+    nav a {
+        margin: 5px 8px;
+        font-size: 0.8rem;
+    }
+
+    .quadradao {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
 }
